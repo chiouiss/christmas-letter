@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 Laly 的聖誕賀卡</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An animated Christmas greeting card in Traditional Chinese. The reader taps through a letter one line at a time while an illustrated snowy night scene moves from a Christmas tree and market to a gift-wrapped car, a mountain road, a tunnel tent campsite and a friendly UFO. Has music-box carols and a full-letter view. Also: e-card, interactive Christmas letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#123840; --dusk:#3d7274; --rose:#f2a892; --snow:#f6f1f0; --shade:#c5d0e2;
+  --berry:#c2263d; --lamp:#ffd884; --pine:#1c4b43; --ink:#2c2733;
+  --car:#c2263d;      /* 車子顏色 */
+  --tent:#c9ae84;     /* 帳篷顏色 */
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;color:var(--snow);font:18px/1.7 "LXGW WenKai TC","DFKai-SB","BiauKai","KaiTi",serif;
+  background:linear-gradient(var(--night) 0,var(--dusk) 48%,var(--rose) 80%)}
+#scene,#snow{position:fixed;inset:0;width:100%;height:100%;display:block}
+#snow{pointer-events:none}
+
+/* 文字 */
+#words{position:fixed;inset:0 0 auto;padding:max(76px,10vh) 24px 0;text-align:center;pointer-events:none}
+#line{margin:0 auto;max-width:22em;font-weight:700;font-size:clamp(25px,4.1vmin + 8px,46px);line-height:1.5;text-shadow:0 2px 14px #0b2a31}
+#line span{display:inline-block;animation:show 1s both}
+#line .own{display:block}
+#line .cover{font-size:1.35em;line-height:1.25}
+#line .sign{display:block;font-size:.72em;font-weight:400;margin-top:.3em}
+.heart{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-left:.15em;fill:#ff5b70;animation:beat 1.3s infinite}
+@keyframes show{from{opacity:0;filter:blur(6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.2)}}
+
+/* 按鈕 */
+button{font:inherit;font-weight:700;min-height:48px;padding:6px 22px;border:0;border-radius:24px;cursor:pointer;color:#fff;background:var(--berry)}
+button.quiet{background:#fff;color:var(--ink)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+#nav{position:fixed;inset:auto 0 0;padding:0 16px max(20px,3vh);text-align:center}
+#bulbs{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+#bulbs i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#9aa9bd;transition:.5s}
+#bulbs i.on{background:var(--berry);box-shadow:0 0 0 3px #c2263d33}
+#btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+#motion{left:16px}#music{right:16px}
+#music,#motion{position:fixed;top:16px;min-height:44px;font-size:16px;padding:4px 16px;background:#0b2a31;color:var(--snow)}
+[hidden]{display:none!important}
+
+/* 整封信 */
+dialog{width:min(620px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:0;padding:0;color:var(--ink);background:#fffdfd;border-radius:4px}
+dialog::backdrop{background:#0b2a31cc}
+.paper{padding:clamp(26px,6vw,52px);border:12px solid;border-image:repeating-linear-gradient(135deg,var(--berry) 0 16px,#fffdfd 16px 28px,var(--pine) 28px 44px,#fffdfd 44px 56px) 12}
+.paper p{margin:0 0 1em;font-size:20px;line-height:1.95}
+.paper .to{font-weight:700;font-size:25px}
+.paper .from{text-align:right;font-weight:700}
+
+/* 場景動作：body 上的 sN 代表已經走到第 N 句 */
+.b{fill:#5f7f7d;transition:fill .8s}
+.s2 .b,.b.star{fill:var(--c)}
+.s2 .b{animation:tw 2.4s var(--d) infinite}
+@keyframes tw{50%{opacity:.45}}
+.three{fill:#416f68;transition:fill .8s var(--d)}
+.s1 .three{fill:var(--c)}
+.glow{opacity:0;transition:opacity 1.5s}
+.s2 .glow.market,.s6 .glow.camp{opacity:1}
+.window{fill:#4b4450;transition:fill 1s}.s2 .window{fill:var(--lamp)}
+
+.box,.lid,.front,.car,.bow,.tent,.antenna,.friend{transform-box:fill-box}
+.box{transform-origin:50% 100%;transition:opacity .6s 1s}
+.at3 .box{animation:wig .9s .8s 3}
+@keyframes wig{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+.lid{transition:transform 1.1s,opacity 1.1s}
+.front{transform-origin:50% 100%;transition:transform .8s .25s}
+.s4 .lid{transform:translate(90px,-230px) rotate(50deg);opacity:0}
+.s4 .front{transform:scaleY(0)}
+.s4 .box{opacity:0}
+.car{transform-origin:50% 100%;transform:scale(.4);opacity:0;transition:transform .9s .3s cubic-bezier(.3,1.7,.5,1),opacity .2s .3s}
+.s4 .car{transform:none;opacity:1}
+.bow{transform-origin:50% 100%;transition:.5s}.s5 .bow{transform:scale(0)}
+.riders{opacity:0;transition:opacity .4s}.s5 .riders{opacity:1}.s6 .riders{opacity:0}
+.beamlight{opacity:0;transition:opacity .6s}.s5 .beamlight{opacity:.75}.s6 .beamlight{opacity:0}
+
+.tent{transform-origin:0 100%;transform:scale(.02,.15);opacity:0;transition:transform 1.7s .5s cubic-bezier(.3,1.35,.5,1),opacity .3s .5s}
+.s6 .tent{transform:none;opacity:1}
+.inside{fill:#6d5a4d;transition:fill 1s 2s}.s6 .inside{fill:var(--lamp)}
+.friend{opacity:0;transition:opacity .8s 1.8s}.s6 .friend{opacity:1}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s infinite alternate}
+@keyframes fl{to{transform:scale(.88,1.14) skewX(4deg)}}
+
+.ufo{transform:translate(520px,-420px) rotate(18deg);opacity:0;transition:transform 2.2s cubic-bezier(.2,.9,.3,1),opacity .4s}
+.s8 .ufo{transform:none;opacity:1}
+.bob{animation:bob 3.4s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.ray{opacity:0;transition:opacity .8s 1.9s}.s8 .ray{opacity:.5}
+.antenna{transform-origin:50% 100%;transform:scale(0);transition:transform .7s 2.5s cubic-bezier(.3,2.4,.5,1)}
+.s8 .antenna{transform:none}
+
+@media (max-height:520px){#words{padding-top:16px}#line{font-size:21px}#bulbs{display:none}#nav{padding-bottom:10px}}
+.calm *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<svg id="scene" aria-hidden="true">
+  <defs>
+    <radialGradient id="warm"><stop stop-color="#ffd884" stop-opacity=".75"/><stop offset="1" stop-color="#ffd884" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#c9ff9e"/><stop offset="1" stop-color="#c9ff9e" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="lamp"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#f6f1f0"/><stop offset=".16" stop-color="#d9deea"/><stop offset=".5" stop-color="#c5d0e2"/></linearGradient>
+  </defs>
+  <g id="stars"></g><g id="far"></g><g id="world"></g>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="words"><p id="line" aria-live="polite"></p></main>
+<button id="motion" hidden aria-pressed="false">動畫：關</button>
+<button id="music" hidden aria-pressed="true">音樂：開</button>
+<div id="nav">
+  <div id="bulbs" aria-hidden="true"></div>
+  <div id="btns">
+    <button id="prev" class="quiet">上一句</button>
+    <button id="next">打開賀卡</button>
+    <button id="again" class="quiet">再看一次</button>
+    <button id="open">看整封信</button>
+  </div>
+</div>
+
+<dialog id="letter" aria-label="整封信">
+  <div class="paper">
+    <p class="to">我的親愛寶寶Laly：</p>
+    <p>這是我們一起渡過的第三個聖誕節，今年聖誕節與以往一樣又有很多不一樣，一樣的是到處都是聖誕歌、聖誕樹還有很多市集，不一樣的是在寶寶的陪同完成了很多第一次，第一次看車就下訂，第一次載著寶寶走山路到露營區，第一次開啟我們KZM隧道帳，希望未來也要和寶寶一起創造更多的第一次，最重要的是每次往身邊看到的都是古靈精怪的外星Laly寶，最後，祝寶寶聖誕快樂，愛妳<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="愛心"><path d="M12 21C-6 9 5-1 12 6c7-7 18 3 0 15z"/></svg>。</p>
+    <p class="from">阿軒上</p>
+    <button id="close">收起信</button>
+  </div>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// 裝置設定「減少動態效果」時預設靜態，左上角可以自己打開動畫
+let calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const setMotion = v => { calm=!v; document.documentElement.classList.toggle('calm',calm); $('motion').textContent='動畫：'+(v?'開':'關'); $('motion').setAttribute('aria-pressed',v); };
+$('motion').hidden = !calm; setMotion(!calm);
+$('motion').onclick = () => { setMotion(calm); show(step); };
+const HEART = '<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="愛心"><path d="M12 21C-6 9 5-1 12 6c7-7 18 3 0 15z"/></svg>';
+
+/* ---------- 文字與鏡頭 ----------
+   t：一句話（陣列中每段會整段換行）；x,y,w,h：鏡頭要看的範圍，y 是地面 */
+const pages = [
+  {t:['<b class="cover">Laly，聖誕快樂</b>'],                         x:500, y:720,w:660,h:440},
+  {t:['我的親愛寶寶Laly：','這是我們一起渡過的','第三個聖誕節，'],      x:500, y:720,w:400,h:430, own:1},
+  {t:['今年聖誕節與以往一樣','又有很多不一樣，','一樣的是到處都是聖誕歌、','聖誕樹還有很多市集，'], x:500,y:720,w:840,h:560},
+  {t:['不一樣的是在寶寶的陪同','完成了很多第一次，'],                  x:1250,y:720,w:440,h:300},
+  {t:['第一次看車就下訂，'],                                          x:1250,y:720,w:440,h:300},
+  {t:['第一次載著寶寶','走山路到露營區，'],                            follow:1,w:600,h:380},
+  {t:['第一次開啟我們','KZM隧道帳，'],                                x:2850,y:440,w:640,h:340},
+  {t:['希望未來也要和寶寶一起','創造更多的第一次，'],                  x:2760,y:440,w:860,h:420},
+  {t:['最重要的是每次往身邊看到的','都是古靈精怪的外星Laly寶，'],      x:2680,y:440,w:400,h:410},
+  {t:['最後，','祝寶寶聖誕快樂，','愛妳'+HEART+'。','阿軒上'], sign:1, x:2750,y:440,w:820,h:440},
+];
+const LAST = pages.length-1;
+
+/* ---------- 畫場景 ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const curve = 'M-3000 720L1300 720C1480 720 1500 610 1660 600C1800 592 1830 650 1950 610C2100 560 2150 440 2360 440L6500 440';
+const probe = document.createElementNS(NS,'path'); probe.setAttribute('d',curve);
+const pts = [], len = probe.getTotalLength();
+for(let l=4200;l<len&&l<6500;l+=8){const p=probe.getPointAtLength(l);pts.push([p.x,p.y])}
+const groundY = x => {
+  if(x<=pts[0][0]) return 720;
+  if(x>=2360) return 440;
+  const i=pts.findIndex(p=>p[0]>=x), a=pts[i-1], b=pts[i];
+  return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
+};
+let seed=7; const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+const pine=(x,y,s,c='#1c4b43')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0h12v-22h-12z" fill="#5b4038"/><path d="M0-150L-34-92h14L-46-52h16L-58-14H58L30-52h16L20-92h14z" fill="${c}"/><path d="M0-150L-34-92Q-20-100-12-92T8-94T34-92zM-46-52Q-30-64-18-54T14-56T46-52L36-66H-36z" fill="#f6f1f0" opacity=".9"/></g>`;
+const colors=['#ffd884','#ff6b78','#8fe0d0','#fff4e0'];
+const bulb=(x,y,r,i)=>`<circle class="b" cx="${x}" cy="${y}" r="${r}" style="--c:${colors[i%4]};--d:${-(i%7)*.4}s"/>`;
+
+const bigTree=()=>{
+  let s='<path d="M482 720h36v-50h-36z" fill="#5b4038"/>';
+  [[340,150,690],[400,122,590],[450,92,500],[490,60,420]].forEach(([top,w,base],i)=>{
+    const t=base-150+i*8;
+    s+=`<path d="M500 ${t}Q${500-w*.4} ${base-46} ${500-w} ${base}Q500 ${base+34} ${500+w} ${base}Q${500+w*.4} ${base-46} 500 ${t}z" fill="${['#17413a','#1c4b43','#22574d','#29645a'][i]}"/>
+        <path d="M${500-w} ${base}q${w*.18} -26 ${w*.36} -48q${w*.02} 34 ${w*.2} 58q-${w*.3} 4 -${w*.56} -10z" fill="#f6f1f0" opacity=".85"/>`;
+    for(let j=0;j<7-i;j++){const u=(j+.5)/(7-i)*2-1; s+=bulb(500+u*w*.86,base+13-Math.abs(u)*15,5.5,j+i)}
+  });
+  [[455,655,'#ff6b78'],[540,560,'#ffd884'],[482,470,'#ff6b78']].forEach(([x,y,c],i)=>
+    s+=`<circle class="three" cx="${x}" cy="${y}" r="17" style="--c:${c};--d:${.8+i*.7}s"/><circle cx="${x-5}" cy="${y-6}" r="4" fill="#fff" opacity=".6"/>`);
+  return s+'<circle cx="500" cy="286" r="90" fill="url(#warm)"/><path class="b star" style="--c:#ffd884;animation:none" d="M500 252l9 23 25 2-19 16 6 24-21-13-21 13 6-24-19-16 25-2z"/>';
+};
+const stall=(x,name,c)=>{
+  let s=`<g transform="translate(${x} 720)"><path d="M-92 0v-150h184v150z" fill="#6b4a42"/><path class="window" d="M-80-62v-76h160v76z"/>
+  <path d="M-98-62h196v14H-98z" fill="#8a6256"/><text y="-18" text-anchor="middle" font-size="25" font-weight="700" fill="#f6f1f0" font-family="inherit">${name}</text>`;
+  for(let i=0;i<4;i++) s+=`<path d="M${-62+i*38}-62v-20h20v20z" fill="${['#c2263d','#f6f1f0','#1c4b43','#f2a892'][i]}"/>`;
+  for(let i=0;i<8;i++) s+=`<path d="M${-88+i*22}-190h22l${(i-3)*3} 52a11 11 0 0 1-${22+3} 0z" transform="translate(${(i-3.5)*1} 0)" fill="${i%2?'#f6f1f0':c}"/>`;
+  return s+'<path d="M-100-188q12-16 40-12t52-4t56 4t52 12z" fill="#f6f1f0"/></g>';
+};
+const garland=(x1,y1,x2,y2,sag,n)=>{
+  const mx=(x1+x2)/2,my=(y1+y2)/2+sag; let s=`<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#173a3f" stroke-width="2"/>`;
+  for(let i=1;i<n;i++){const t=i/n,q=1-t;s+=bulb(q*q*x1+2*q*t*mx+t*t*x2,q*q*y1+2*q*t*my+t*t*y2+5,5,i)}
+  return s;
+};
+const wheel=x=>`<g class="wheel" data-x="${x}"><circle r="21" fill="#2c2733"/><circle r="11" fill="#c5d0e2"/><path d="M-10 0h20M0-10v20" stroke="#2c2733" stroke-width="3"/></g>`;
+const bow='<path d="M0 0C-14-34-52-32-46-8C-44 6-18 4 0 0C18 4 44 6 46-8C52-32 14-34 0 0z" fill="#ffd884"/><path d="M0 0l-20 24 12 2 8-18 8 18 12-2z" fill="#eebc58"/><circle r="8" fill="#eebc58"/>';
+const person=(x,hat,coat,laly)=>`<g transform="translate(${x} 440)"><g class="friend">
+  <path d="M-30-34h60M-24 0l44-38M24 0l-44-38" stroke="#2c2733" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-27-28Q-29-78 0-78T27-28Q0-16-27-28z" fill="${coat}"/><path d="M-17-24v22M17-24v22" stroke="#3a3547" stroke-width="13" stroke-linecap="round"/>
+  ${laly?'<g class="antenna"><path d="M-14-128q-4-24-18-32M14-128q4-24 18-32" fill="none" stroke="#7fcf4d" stroke-width="4"/><circle cx="-33" cy="-162" r="8" fill="#b4f27e"/><circle cx="33" cy="-162" r="8" fill="#b4f27e"/></g>':''}
+  <circle cy="-98" r="29" fill="#ffdcc8"/><path d="M-30-104Q-28-138 0-138T30-104Q0-114-30-104z" fill="${hat}"/><path d="M-32-108q32-11 64 0v10q-32-11-64 0z" fill="#f6f1f0"/><circle cy="-141" r="9" fill="#f6f1f0"/>
+  <circle cx="-10" cy="-91" r="${laly?4.6:3.6}" fill="#2c2733"/><circle cx="10" cy="-91" r="${laly?4.6:3.6}" fill="#2c2733"/><path d="M-6-82q6 7 12 0" fill="none" stroke="#2c2733" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="-18" cy="-84" r="5" fill="#f2a892"/><circle cx="18" cy="-84" r="5" fill="#f2a892"/>
+  <path d="M-22-73q22 11 44 0v11q-22 11-44 0z" fill="${hat}"/></g></g>`;
+
+let w='';
+// 背景的樹
+[-420,-300,-190,-90,30,350,660,960,1050,1130,1420,1500,1590,1700,1790,1900,2010,2080,2170,2230,2290,3200,3280,3390,3480,3600,3720].forEach((x,i)=>w+=pine(x,groundY(x)+4,.8+rnd()*.7,i%2?'#1c4b43':'#2a6057'));
+w+=`<path d="${curve}V4000H-3000z" fill="url(#ground)"/>`;
+// 山路
+w+=`<path d="M1040 720L1300 720C1480 720 1500 610 1660 600C1800 592 1830 650 1950 610C2100 560 2150 440 2360 440L2510 440" transform="translate(0 9)" fill="none" stroke="#77839c" stroke-width="20" stroke-linecap="round"/>
+<path d="M1050 720L1300 720C1480 720 1500 610 1660 600C1800 592 1830 650 1950 610C2100 560 2150 440 2360 440L2500 440" transform="translate(0 10)" fill="none" stroke="#f6f1f0" stroke-width="2.5" stroke-dasharray="20 18"/>`;
+// 市集
+w+='<circle class="glow market" cx="500" cy="600" r="430" fill="url(#warm)"/>'+stall(185,'薑餅','#c2263d')+stall(815,'熱可可','#1c4b43')+garland(185,520,500,300,90,10)+garland(500,300,815,520,90,10)+bigTree();
+// 營地
+w+=`<circle class="glow camp" cx="2790" cy="400" r="330" fill="url(#warm)"/>
+<g transform="translate(2790 442)"><g class="tent">
+ <path d="M80-150L330-138Q400-130 400 0H150z" fill="var(--tent)"/>
+ <path d="M80-150L330-138Q352-136 366-120L130-128z" fill="#f6f1f0"/>
+ <path d="M160-146Q236-138 236 0M245-142Q318-134 318 0" fill="none" stroke="#8d7550" stroke-width="4"/>
+ <path class="inside" d="M205-34v-46q0-14 14-14v60zM262-34v-60h30q12 4 12 24v36z" opacity=".9"/>
+ <path d="M0 0Q0-150 80-150T160 0z" fill="#b2966b"/><path class="inside" d="M22 0Q22-124 80-124T138 0z"/>
+ <path d="M80-124Q50-90 26 0H22Q22-124 80-124zM80-124Q110-90 134 0h4Q138-124 80-124z" fill="#efe0c4"/>
+ <text x="352" y="-22" text-anchor="middle" font-size="19" font-weight="700" fill="#5d4a2e" font-family="sans-serif">KZM</text>
+ <path d="M400 0l26 4M0 0l-22 4" stroke="#5d4a2e" stroke-width="3"/></g></g>`;
+w+=`<g transform="translate(2735 120)"><path class="ray" d="M-34 26h68l44 294h-156z" fill="url(#ray)"/></g>`;
+w+=person(2585,'#2a6057','#4a6fa5',false)+person(2735,'#c2263d','#f2a892',true);
+w+=`<g transform="translate(2660 442)"><g class="friend"><path d="M-24 0L22-10M24 0L-22-10" stroke="#5b4038" stroke-width="9" stroke-linecap="round"/><path class="flame" d="M0-54Q24-26 16-8Q0 2-16-8Q-22-24-8-32Q-4-42 0-54z" fill="#ff8d4f"/><path class="flame" d="M0-32Q12-16 7-7Q0-2-7-7Q-9-18 0-32z" fill="#ffe08a"/></g></g>`;
+// 車
+w+=`<g id="car"><g class="car">
+ <path class="beamlight" d="M96-46L330-84V2L96-30z" fill="url(#lamp)"/>
+ <path d="M-58-108h92v-13q0-7-8-7h-76q-8 0-8 7z" fill="#3a3547"/>
+ <path d="M-98-20v-36q0-8 8-10l14-36q4-8 13-8h92q9 0 15 7l28 36 22 5q10 3 10 13v29z" fill="var(--car)"/>
+ <path d="M-72-66l12-31h42v31zM-10-66v-31h40l24 31z" fill="#cfeaf0"/>
+ <g class="riders"><circle cx="30" cy="-76" r="9" fill="#ffdcc8"/><path d="M20-78q0-15 10-15t10 15z" fill="#2a6057"/><circle cx="5" cy="-76" r="9" fill="#ffdcc8"/><path d="M-5-78q0-15 10-15t10 15z" fill="#c2263d"/></g>
+ <path d="M92-54h12v13H92z" fill="#fff0b8"/><path d="M-98-54h8v14h-8z" fill="#ff9a8f"/><path d="M-102-26h208v9h-208z" fill="#3a3547"/>
+ ${wheel(-56)}${wheel(62)}<g transform="translate(-12 -128)"><g class="bow">${bow}</g></g></g></g>`;
+// 禮物盒
+w+=`<g transform="translate(1250 722)"><g class="box"><g class="front"><path d="M-125 0v-150h250V0z" fill="#22665a"/><path d="M-17 0v-150h34V0zM-125-92h250v28h-250z" fill="#ffd884"/></g>
+<g class="lid"><path d="M-136-150v-34h272v34z" fill="#2f7d6f"/><path d="M-17-150v-34h34v34z" fill="#eebc58"/><g transform="translate(0 -186) scale(1.25)">${bow}</g></g></g></g>`;
+// 幽浮
+w+=`<g transform="translate(2735 120)"><g class="ufo"><g class="bob">
+ <path d="M-46-4Q-46-56 0-56T46-4z" fill="#d6f5f2" opacity=".85"/><path d="M-20-54Q-10-88 24-82Q10-72 20-54z" fill="#c2263d"/><path d="M-24-58h48v10h-48z" fill="#fff"/><circle cx="26" cy="-81" r="7" fill="#fff"/>
+ <ellipse cy="8" rx="98" ry="24" fill="#8b9cc0"/><ellipse cy="1" rx="98" ry="19" fill="#c5d0e2"/><ellipse cy="26" rx="34" ry="7" fill="#c9ff9e"/>
+ ${[-70,-36,0,36,70].map((x,i)=>`<circle cx="${x}" cy="${8-Math.abs(x)*.06}" r="6" fill="${colors[i%3]}"/>`).join('')}</g></g></g>`;
+// 前景的樹
+[-240,-40,1010,1540,1760,2140,3330,3560].forEach(x=>w+=pine(x,groundY(x)+150,.7+rnd()*.3));
+$('world').innerHTML=w;
+
+let f='';
+[['#5f8f8f','M-1500 0',150,330],['#83a6a5','M-1500 0',110,200]].forEach(([c,d,step,h],k)=>{
+  let x=-1500,p=d; while(x<3200){const a=h*(.55+rnd()*.45);p+=`L${x+step} ${-a}L${x+step*2} ${-a*.45}`;x+=step*2}
+  f+=`<path d="${p}V2500H-1500z" fill="${c}"/>`;
+});
+$('far').innerHTML=f;
+$('stars').innerHTML=Array.from({length:90},()=>`<circle cx="${(rnd()*100).toFixed(1)}%" cy="${(rnd()*48).toFixed(1)}%" r="${(.6+rnd()*1.3).toFixed(1)}" fill="#fff" opacity="${(.3+rnd()*.6).toFixed(2)}"/>`).join('');
+
+/* ---------- 翻頁 ---------- */
+let step=0, carT=0;
+$('bulbs').innerHTML='<i></i>'.repeat(LAST);
+const show=n=>{
+  step=Math.max(0,Math.min(LAST,n));
+  const p=pages[step];
+  document.body.className=Array.from({length:step},(_,i)=>'s'+(i+1)).join(' ')+' at'+step;
+  $('line').innerHTML=p.t.map((s,i)=>`<span class="${p.own&&!i?'own':p.sign&&i===p.t.length-1?'sign':''}" style="animation-delay:${.25+i*.55}s">${s}</span>`).join('');
+  [...$('bulbs').children].forEach((b,i)=>b.classList.toggle('on',i<step));
+  $('bulbs').style.visibility=step?'':'hidden';
+  $('prev').hidden=!step||step===LAST; $('next').hidden=step===LAST;
+  $('again').hidden=$('open').hidden=step!==LAST;
+  $('next').textContent=step?'下一句':'打開賀卡';
+  if(step<5) carT=0; else if(step>5||calm) carT=1; else carT=0;
+};
+const go=d=>{ startMusic(); show(step+d); if(step===LAST) $('open').focus({preventScroll:true}); };
+$('next').onclick=()=>go(1);
+$('prev').onclick=()=>go(-1);
+$('again').onclick=()=>{show(0);$('next').focus()};
+$('open').onclick=()=>$('letter').showModal();
+$('close').onclick=()=>$('letter').close();
+$('letter').onclick=e=>{if(e.target===$('letter'))$('letter').close()};
+$('scene').onclick=()=>{if(step<LAST)go(1)};
+addEventListener('keydown',e=>{
+  if($('letter').open) return;
+  if(e.key==='ArrowRight'&&step<LAST) go(1);
+  if(e.key==='ArrowLeft'&&step>0) go(-1);
+});
+
+/* ---------- 音樂盒：Jingle Bells 與平安夜（公有領域旋律） ---------- */
+let ac, gain, on=true;
+const N={C:60,D:62,E:64,F:65,G:67,A:69,B:71,c:72,d:74,e:76,f:77};
+const parse=s=>s.split(' ').map(n=>[N[n[0]],+n.slice(1)]);
+const songs=[
+  [.36,parse('E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4')],
+  [.56,parse('G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 d2 d1 B3 c2 c1 G3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 d2 d1 f1.5 d.5 B1 c3 e3 c1 G1 E1 G1.5 F.5 D1 C6')],
+];
+const ping=(m,t,v,d)=>[[1,1],[3,.18]].forEach(([h,a])=>{
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=440*2**((m-69)/12)*h; g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(v*a,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(gain); o.start(t); o.stop(t+d+.05);
+});
+function startMusic(){
+  if(ac) return;
+  try{ ac=new (window.AudioContext||window.webkitAudioContext)() }catch{ return }
+  gain=ac.createGain(); gain.gain.value=.32; gain.connect(ac.destination);
+  $('music').hidden=false;
+  let s=0,i=0,t=ac.currentTime+.4;
+  setInterval(()=>{
+    while(t<ac.currentTime+1.2){
+      const [beat,notes]=songs[s],[m,b]=notes[i];
+      ping(m+12,t,.42,1.6); if(b>=1.5) ping(m-(m%12===4||m%12===9||m%12===11?4:12),t,.2,2);
+      t+=b*beat; if(++i>=notes.length){i=0;s=1-s;t+=1.2}
+    }
+  },250);
+}
+$('music').onclick=()=>{
+  on=!on; on?ac.resume():ac.suspend();
+  $('music').textContent='音樂：'+(on?'開':'關'); $('music').setAttribute('aria-pressed',on);
+};
+document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
+
+/* ---------- 每一格：鏡頭、車、雪 ---------- */
+const cv=$('snow'), cx=cv.getContext('2d');
+let W,H,flakes=[],meteors=[],cam=null,last=0,nextMeteor=0;
+const resize=()=>{
+  W=innerWidth;H=innerHeight;const r=Math.min(devicePixelRatio||1,2);
+  cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);cam=null;
+  flakes=Array.from({length:Math.min(170,W*H/6000|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:.35+Math.random()*.65,p:Math.random()*6}));
+};
+addEventListener('resize',resize);
+const heart=(x,y,s,a)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(s,s);cx.beginPath();cx.moveTo(0,8);cx.bezierCurveTo(-18,-4,-7,-14,0,-6);cx.bezierCurveTo(7,-14,18,-4,0,8);cx.fill();cx.restore()};
+
+const frame=now=>{
+  const dt=Math.min(.05,(now-last)/1000||0); last=now;
+  // 車
+  if(step===5&&carT<1) carT=Math.min(1,carT+dt/7.5);
+  const e=carT<.5?2*carT*carT:1-2*(1-carT)**2, x=1250+e*1160, y=groundY(x);
+  const a=Math.atan2(groundY(x+45)-groundY(x-45),90)*57.3;
+  $('car').setAttribute('transform',`translate(${x} ${y+4}) rotate(${a})`);
+  for(const q of document.querySelectorAll('.wheel')) q.setAttribute('transform',`translate(${q.dataset.x} -20) rotate(${x*2.6})`);
+  // 鏡頭
+  const p=pages[step], k=Math.min(W*.96/p.w,H*.5/p.h), tx=p.follow?x+30:p.x, ty=p.follow?y:p.y;
+  if(!cam||calm) cam={x:tx,y:ty,k};
+  const m=1-Math.exp(-dt*(p.follow?3.2:2.1));
+  cam.x+=(tx-cam.x)*m; cam.y+=(ty-cam.y)*m; cam.k*=(k/cam.k)**m;
+  const base=H*.79;
+  $('world').setAttribute('transform',`translate(${W/2-cam.x*cam.k} ${base-cam.y*cam.k}) scale(${cam.k})`);
+  $('far').setAttribute('transform',`translate(${W/2-cam.x*.16} ${base+20-(cam.y-720)*.1}) scale(${Math.max(.7,H/900)})`);
+  // 雪、愛心、流星
+  cx.clearRect(0,0,W,H);
+  const love=step===LAST;
+  flakes.forEach((s,i)=>{
+    if(!calm){s.y+=dt*(26+s.z*44);s.x+=Math.sin(now/1400+s.p)*s.z*.35;if(s.y>H+12){s.y=-12;s.x=Math.random()*W}}
+    if(love&&i%5===0){cx.fillStyle='#ff5b70';cx.globalAlpha=.9;heart(s.x,s.y,.5+s.z*.6,Math.sin(now/900+s.p)*.4)}
+    else{cx.fillStyle='#fff';cx.globalAlpha=.35+s.z*.55;cx.beginPath();cx.arc(s.x,s.y,s.z*2.7,0,7);cx.fill()}
+  });
+  if(step===7&&!calm&&now>nextMeteor){meteors.push({x:W*(.35+Math.random()*.75),y:H*Math.random()*.25,l:0});nextMeteor=now+500}
+  meteors=meteors.filter(s=>(s.l+=dt)<1.1);
+  for(const s of meteors){
+    const X=s.x-s.l*W*.38,Y=s.y+s.l*H*.3,g=cx.createLinearGradient(X,Y,X+110,Y-66);
+    g.addColorStop(0,'#fff6d8');g.addColorStop(1,'#fff6d800');
+    cx.globalAlpha=1-s.l/1.1;cx.strokeStyle=g;cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+110,Y-66);cx.stroke();
+  }
+  cx.globalAlpha=1;
+  requestAnimationFrame(frame);
+};
+resize();
+show(+(location.hash.match(/^#p(\d)$/)||[])[1]||0);   // #p6 可直接看第 6 句
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
